@@ -61,10 +61,10 @@ class Land extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "'' Drapery",
+                        "Tapesure",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.libreBaskerville(
-                          color: Colors.white,
+                          color: const Color.fromARGB(10, 255, 255, 255),
                           fontSize: size.width * 0.13,
                           fontWeight: FontWeight.w900,
                           height: 0.95,
@@ -149,7 +149,7 @@ class Land extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        "Book your ticket now.",
+                        "Be Authentic .",
                         style: GoogleFonts.libreBaskerville(
                           color: Colors.white.withOpacity(0.8),
                           fontSize: 12,
@@ -158,7 +158,7 @@ class Land extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "21 June — 2025",
+                        "'' 2025",
                         style: GoogleFonts.libreBaskerville(
                           color: Colors.white,
                           fontSize: 18,
@@ -178,11 +178,6 @@ class Land extends StatelessWidget {
                     children: [
                       _rightBlock("Always Deliver on time"),
                       const SizedBox(height: 12),
-                      _rightBlock(
-                        "Next up\nEchoes of Elegance\nElise Fournier",
-                      ),
-                      const SizedBox(height: 12),
-                      _rightBlock("Show up prepared"),
                     ],
                   ),
                 ),
@@ -195,10 +190,10 @@ class Land extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _footerText("Press & Media"),
-                      _footerText("Newsletter Signup"),
-                      _footerText("Store Locator"),
-                      _footerText("Privacy Policy"),
+                      _footerText("Deliver & Fast"),
+                      _footerText("Haute Culture"),
+                      _footerText("paris 2025"),
+                      _footerText("Quality brand"),
                     ],
                   ),
                 ),
