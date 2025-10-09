@@ -1,8 +1,137 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
-class Land extends StatelessWidget {
+class Land extends StatefulWidget {
   const Land({super.key});
+
+  @override
+  State<Land> createState() => _LandState();
+}
+
+class _LandState extends State<Land> {
+  File? selectedImage;
+
+  Future<void> pickImage() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.image,
+    );
+    if (result != null) {
+      setState(() => selectedImage = File(result.files.single.path!));
+    }
+  }
+
+  void _openWaitlistDialog() {
+    final nameController = TextEditingController();
+    final emailController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        backgroundColor: Colors.black.withOpacity(0.9),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "Join the Tapesure Waitlist",
+                  style: GoogleFonts.poppins(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                TextField(
+                  controller: nameController,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration("Full Name"),
+                ),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: emailController,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration("Email Address"),
+                ),
+                const SizedBox(height: 14),
+                ElevatedButton.icon(
+                  onPressed: pickImage,
+                  icon: const Icon(Icons.image, color: Colors.white),
+                  label: Text(
+                    selectedImage == null ? "Upload Image" : "Image Selected ✓",
+                    style: GoogleFonts.poppins(color: Colors.white),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white.withOpacity(0.15),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          "You've joined the Tapesure waitlist! 🎉",
+                        ),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                  ),
+                  child: Text(
+                    "Join Now",
+                    style: GoogleFonts.poppins(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Colors.white54),
+      filled: true,
+      fillColor: Colors.white.withOpacity(0.1),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide(color: Colors.white.withOpacity(0.2)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Colors.white),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,32 +184,82 @@ class Land extends StatelessWidget {
                   ),
                 ),
 
-                // Big Title
+                // Shop button top right
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.15),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          "Shop",
+                          style: GoogleFonts.poppins(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                // Big Title (with shimmer + scale)
                 Positioned(
                   bottom: size.height * 0.1,
                   left: 0,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "27",
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: size.width * 0.12,
-                          fontWeight: FontWeight.w900,
-                          height: 0.9,
-                        ),
-                      ),
-                      Text(
-                        "Tapesure",
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: size.width * 0.12,
-                          fontWeight: FontWeight.w900,
-                          height: 0.9,
-                        ),
-                      ),
-                    ],
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 1.0, end: 1.05),
+                      duration: const Duration(seconds: 2),
+                      curve: Curves.easeInOut,
+                      builder: (context, scale, _) {
+                        return Transform.scale(
+                          scale: scale,
+                          child: ShaderMask(
+                            shaderCallback: (rect) => const LinearGradient(
+                              colors: [Colors.white, Colors.grey],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ).createShader(rect),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "27",
+                                  style: GoogleFonts.poppins(
+                                    color: Colors.white,
+                                    fontSize: size.width * 0.12,
+                                    fontWeight: FontWeight.w900,
+                                    height: 0.9,
+                                  ),
+                                ),
+                                Text(
+                                  "Tapesure",
+                                  style: GoogleFonts.poppins(
+                                    color: Colors.white,
+                                    fontSize: size.width * 0.12,
+                                    fontWeight: FontWeight.w900,
+                                    height: 0.9,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
 
@@ -112,9 +291,9 @@ class Land extends StatelessWidget {
                   ),
                 ),
 
-                // Top Right Menu
+                // Top Right Menu (rest of texts)
                 Positioned(
-                  top: 0,
+                  top: 60,
                   right: 0,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -152,7 +331,34 @@ class Land extends StatelessWidget {
                   ),
                 ),
 
-                // Bottom Footer Texts
+                // Join Waitlist Button (bottom left)
+                Positioned(
+                  bottom: size.height * 0.08,
+                  left: 0,
+                  child: ElevatedButton(
+                    onPressed: _openWaitlistDialog,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 30,
+                        vertical: 16,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(40),
+                      ),
+                    ),
+                    child: Text(
+                      "Join Waitlist",
+                      style: GoogleFonts.poppins(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ).animate().fadeIn(duration: 800.ms),
+                ),
+
+                // Bottom Footer
                 Positioned(
                   bottom: 12,
                   left: 0,
